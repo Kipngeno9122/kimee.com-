@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobalPath · work abroad — Canada, UK, Australia</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== GLOBAL STYLES (shared across all sections) ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f7fbfe;
+            color: #1e2f40;
+            line-height: 1.5;
+        }
+
+        /* ----- navigation (same on all pages) ----- */
+        .navbar {
+            background-color: #ffffff;
+            box-shadow: 0 4px 20px rgba(0, 20, 30, 0.05);
+            padding: 1rem 5%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+            color: #0b2b4f;
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: #2b6c9e;
+            font-size: 2.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1e405e;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #2273a7;
+        }
+
+        .nav-links .btn-outline {
+            border: 1.5px solid #1f5e8e;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            color: #1f5e8e;
+            font-weight: 600;
+        }
+
+        .nav-links .btn-outline:hover {
+            background-color: #e5f0fa;
+            border-color: #154b73;
+        }
+
+        /* footer (shared) */
+        .site-footer {
+            background-color: #1c3750;
+            color: white;
+            text-align: center;
+            padding: 2rem 5% 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .site-footer a {
+            color: #d7ecff;
+            text-decoration: none;
+            margin: 0 12px;
+        }
+
+        .site-footer p {
+            color: #bdd6ec;
+            margin-top: 0.5rem;
+        }
+
+        /* ===== PAGE SECTIONS (each corresponds to a "page") ===== */
+        .page {
+            display: none;  /* hidden by default, shown when targeted */
+            padding: 0;
+        }
+
+        .page:target {
+            display: block;
+        }
+
+        /* default fallback if no hash – show home */
+        body:not(:has(:target)) #home {
+            display: block;
+        }
+
+        /* ----- reusable section headers etc ------ */
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #0f2d44;
+            font-weight: 700;
+        }
+        .section-header p {
+            color: #3b5a78;
+            font-size: 1.2rem;
+        }
+
+        /* ========== HOME PAGE ========== */
+        #home .hero {
+            background: linear-gradient(125deg, #e7f0f9 0%, #ffffff 70%);
+            padding: 3.5rem 5% 4rem 5%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2.5rem;
+        }
+        #home .hero-content {
+            flex: 1 1 380px;
+        }
+        #home .hero-content .badge {
+            background-color: #cbe2f5;
+            color: #124066;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+        #home .hero-content h1 {
+            font-size: 3.1rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #0c2a41;
+            margin-bottom: 1.5rem;
+        }
+        #home .hero-content h1 span {
+            color: #1d6fb0;
+            border-bottom: 3px solid #b3d6ff;
+        }
+        #home .hero-content p {
+            font-size: 1.2rem;
+            color: #2a4055;
+            max-width: 550px;
+            margin-bottom: 2rem;
+        }
+        #home .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        #home .btn-primary, .btn-primary {
+            background-color: #1f6eb0;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: white;
+            box-shadow: 0 8px 16px -6px #1f6eb080;
+            transition: 0.2s;
+            border: 1px solid #1f6eb0;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        #home .btn-primary:hover, .btn-primary:hover {
+            background-color: #115494;
+            transform: scale(1.02);
+        }
+        #home .btn-ghost {
+            background: transparent;
+            border: 1.5px solid #1f5e8e;
+            padding: 0.85rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #1f5e8e;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        #home .hero-image {
+            flex: 1 1 320px;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjAwIDQwMCI+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNlMGVlZmYiLz48cGF0aCBkPSJNMjUwIDExMEwzNzAgMjAwIDI1MCAyOTAgMTMwIDIwMHoiIGZpbGw9IiM5MGMwZjAiIG9wYWNpdHk9IjAuMyIvPjxjaXJjbGUgY3g9IjM3MCIgY3k9IjIwMCIgcj0iNDAiIGZpbGw9IiNmZmZmZmYiLz48Y2lyY2xlIGN4PSI0NTAiIGN5PSIxNTAiIHI9IjUwIiBmaWxsPSIjZDZlNWZmIi8+PHJlY3QgeD0iMTUwIiB5PSI5MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSI4MCIgZmlsbD0iI2ZmZWNiMCIvPjxjaXJjbGUgY3g9IjE4MCIgY3k9IjI2MCIgcj0iMzAiIGZpbGw9IiNmZmNkYTIiLz48dGV4dCB4PSI0MDAiIHk9IjI4MCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjUwIiBmaWxsPSIjMjA2MjhiIj7il4Xil4Xil4U8L3RleHQ+PC9zdmc+') no-repeat center/contain;
+            min-height: 280px;
+        }
+        #home .destinations {
+            padding: 4rem 5% 2rem 5%;
+            background: white;
+        }
+        #home .country-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        #home .card {
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 20px 30px -10px rgba(22, 65, 104, 0.08);
+            padding: 2rem 1.5rem 1.8rem 1.5rem;
+            width: 200px;
+            text-align: center;
+            border: 1px solid #eaf0f8;
+        }
+        #home .card .flag-icon { font-size: 4rem; }
+        #home .card h3 { font-size: 1.9rem; color: #1b3b57; }
+        #home .jobs-badge {
+            background-color: #e1effa;
+            color: #135589;
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+
+        /* ========== JOBS PAGE ========== */
+        #jobs .page-header {
+            background: linear-gradient(145deg, #deecf9, #ffffff);
+            padding: 2.5rem 5% 2rem 5%;
+            text-align: center;
+        }
+        #jobs .job-catalogue { padding: 2rem 5% 4rem 5%; }
+        #jobs .job-grid { display: flex; flex-direction: column; gap: 1.2rem; }
+        #jobs .job-row {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #e2eefa;
+        }
+        #jobs .job-info { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; flex: 3 1 400px; }
+        #jobs .job-icon {
+            background: #e2f0ff; width: 60px; height: 60px; border-radius: 30px;
+            display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #1d6fb0;
+        }
+        #jobs .job-title-block h3 { font-size: 1.6rem; font-weight: 700; color: #0f2f48; }
+        #jobs .detail-item .label { font-size: 0.75rem; color: #587b9c; font-weight: 600; }
+        #jobs .detail-item .value { font-size: 1.2rem; font-weight: 700; color: #0e3f62; }
+        #jobs .qual-badge {
+            background-color: #e9f2fb; padding: 0.3rem 1rem; border-radius: 40px;
+            font-size: 0.9rem; font-weight: 600; color: #175a8f;
+        }
+        #jobs .salary-highlight {
+            color: #1f7042; background: #e0f3e9; padding: 0.2rem 1rem; border-radius: 40px; font-weight: 700;
+        }
+        #jobs .action-btn {
+            background: white; border: 2px solid #1f6eb0; color: #1f6eb0; font-weight: 700;
+            padding: 0.6rem 2rem; border-radius: 40px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
+        }
+
+        /* ========== DESTINATIONS PAGE ========== */
+        #destinations .destinations-header {
+            background: linear-gradient(135deg, #dcebf9, #f7fcff);
+            padding: 2.8rem 5% 2.5rem 5%;
+            text-align: center;
+        }
+        #destinations .country-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;
+            padding: 3rem 5%;
+        }
+        #destinations .country-card {
+            background: white; border-radius: 32px; padding: 1.5rem 1.8rem 2rem;
+            border: 1px solid #e5effa;
+        }
+        #destinations .flag-large { font-size: 3.4rem; }
+        #destinations .country-name { font-size: 2rem; font-weight: 700; }
+        #destinations .fact-row { display: flex; align-items: center; gap: 0.8rem; margin: 0.8rem 0; }
+        #destinations .salary-sample {
+            background: #f9fdff; padding: 0.5rem 1rem; border-radius: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; margin: 0.7rem 0;
+        }
+        #destinations .btn-country {
+            background: white; border: 2px solid #1f6eb0; color: #1f6eb0; padding: 0.7rem 1.5rem; border-radius: 40px; display: inline-block; margin-top: 1rem; text-decoration: none; font-weight: 700;
+        }
+
+        /* ========== SIGN IN PAGE ========== */
+        #signin {
+            background: linear-gradient(145deg, #e4eff9 0%, #f9fcff 100%);
+            min-height: 100vh;
+        }
+        #signin .signin-container {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+            padding: 2rem 5% 3rem; gap: 2.5rem;
+        }
+        #signin .testimonial-panel {
+            flex: 1 1 320px; max-width: 450px; background: rgba(255,255,255,0.6); backdrop-filter: blur(8px);
+            border-radius: 50px; padding: 2.5rem 2rem; border: 1px solid rgba(255,255,255,0.8);
+        }
+        #signin .form-panel {
+            flex: 1 1 400px; max-width: 480px; background: white; border-radius: 60px;
+            padding: 2.8rem 2.5rem; border: 1px solid #e5effa;
+        }
+        #signin .input-group {
+            display: flex; align-items: center; background: #f1f7fd; border-radius: 60px; border: 1px solid #dae9f9;
+        }
+        #signin .input-group i { padding-left: 1.5rem; color: #587faa; }
+        #signin .input-group input {
+            width: 100%; padding: 1rem 1.5rem 1rem 0.5rem; border: none; background: transparent;
+        }
+        #signin .btn-signin {
+            background: #1f6eb0; width: 100%; padding: 1.1rem; border-radius: 60px; font-weight: 700;
+            color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        }
+
+        /* ========== CREATE ACCOUNT PAGE ========== */
+        #createaccount {
+            background: linear-gradient(135deg, #e2f0fd 0%, #f6faff 100%);
+            min-height: 100vh;
+        }
+        #createaccount .signup-container {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+            padding: 2rem 5% 3rem; gap: 2.5rem;
+        }
+        #createaccount .benefits-panel {
+            flex: 1 1 340px; max-width: 460px; background: rgba(255,255,255,0.6); backdrop-filter: blur(8px);
+            border-radius: 56px; padding: 2.5rem 2rem;
+        }
+        #createaccount .form-panel {
+            flex: 1 1 440px; max-width: 540px; background: white; border-radius: 64px;
+            padding: 2.8rem; border: 1px solid #e0ecfc;
+        }
+        #createaccount .input-group {
+            display: flex; align-items: center; background: #f4faff; border-radius: 60px; border: 1px solid #d4e5fc;
+        }
+        #createaccount .input-group i { padding-left: 1.5rem; }
+        #createaccount .input-group input, #createaccount .input-group select {
+            width: 100%; padding: 1rem 1.5rem 1rem 0.2rem; border: none; background: transparent;
+        }
+        #createaccount .btn-signup {
+            background: #1f6eb0; width: 100%; padding: 1.2rem; border-radius: 60px;
+            font-weight: 700; color: white; border: none; cursor: pointer;
+        }
+        #createaccount .social-icon, #signin .social-icon {
+            background: #eaf2fc; border-radius: 50%; width: 54px; height: 54px;
+            display: inline-flex; align-items: center; justify-content: center; color: #1f5380; font-size: 1.8rem; text-decoration: none; margin: 0 8px;
+        }
+
+        /* helper to hide/show thanks to :target */
+        .page {
+            display: none;
+        }
+        :target {
+            display: block;
+        }
+        body:not(:has(:target)) #home {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== GLOBAL NAVIGATION (links to all pages) ========== -->
+    <nav class="navbar">
+        <a href="#home" class="logo">
+            <i class="fas fa-globe-americas"></i> 
+            <span>GlobalPath</span>
+        </a>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#jobs">Jobs</a>
+            <a href="#destinations">Destinations</a>
+            <a href="#signin">Sign in</a>
+            <a href="#createaccount" class="btn-outline"><i class="far fa-user"></i> Create account</a>
+        </div>
+    </nav>
+
+    <!-- ========== HOME PAGE ========== -->
+    <section id="home" class="page">
+        <div class="hero">
+            <div class="hero-content">
+                <span class="badge"><i class="fas fa-plane-departure"></i> since 2012 · 8k+ placed</span>
+                <h1>Work abroad <span>with confidence</span> — UK, Canada & more</h1>
+                <p>Your bridge to international careers. We connect skilled professionals with verified employers.</p>
+                <div class="cta-buttons">
+                    <a href="#jobs" class="btn-primary"><i class="fas fa-magnifying-glass"></i> Browse jobs</a>
+                    <a href="#destinations" class="btn-ghost"><i class="far fa-compass"></i> Destinations</a>
+                </div>
+            </div>
+            <div class="hero-image"></div>
+        </div>
+
+        <section class="destinations">
+            <div class="section-header">
+                <h2>🌍 Hot destinations</h2>
+                <p>Vetted roles across the globe</p>
+            </div>
+            <div class="country-cards">
+                <div class="card"><div class="flag-icon">🇨🇦</div><h3>Canada</h3><p>Toronto, Vancouver</p><span class="jobs-badge">342 jobs</span></div>
+                <div class="card"><div class="flag-icon">🇬🇧</div><h3>UK</h3><p>London, Manchester</p><span class="jobs-badge">287 jobs</span></div>
+                <div class="card"><div class="flag-icon">🇦🇺</div><h3>Australia</h3><p>Sydney, Melbourne</p><span class="jobs-badge">193 jobs</span></div>
+                <div class="card"><div class="flag-icon">🇩🇪</div><h3>Germany</h3><p>Berlin, Munich</p><span class="jobs-badge">121 jobs</span></div>
+            </div>
+        </section>
+    </section>
+
+    <!-- ========== JOBS PAGE ========== -->
+    <section id="jobs" class="page">
+        <div class="page-header">
+            <h1><i class="fas fa-briefcase"></i> All international jobs</h1>
+            <p>Explore roles by type, qualifications & salary</p>
+        </div>
+        <div class="job-catalogue">
+            <div class="job-grid">
+                <!-- sample job rows (fewer to keep size reasonable) -->
+                <div class="job-row">
+                    <div class="job-info">
+                        <div class="job-icon"><i class="fab fa-react"></i></div>
+                        <div><h3>Software Engineer</h3><span>Toronto, Canada</span></div>
+                    </div>
+                    <div class="job-details" style="display:flex; gap:1.5rem;">
+                        <div><span class="label">Qualification</span><div class="qual-badge">BSc CS / 3+ yr</div></div>
+                        <div><span class="label">Salary</span><div class="salary-highlight">$92k–115k</div></div>
+                    </div>
+                    <a href="#" class="action-btn">Apply</a>
+                </div>
+                <div class="job-row">
+                    <div class="job-info">
+                        <div class="job-icon"><i class="fas fa-hospital"></i></div>
+                        <div><h3>Registered Nurse</h3><span>London, UK</span></div>
+                    </div>
+                    <div class="job-details" style="display:flex; gap:1.5rem;">
+                        <div><span class="label">Qualification</span><div class="qual-badge">NMC / BSc</div></div>
+                        <div><span class="label">Salary</span><div class="salary-highlight">£34k–46k</div></div>
+                    </div>
+                    <a href="#" class="action-btn">Apply</a>
+                </div>
+                <div class="job-row">
+                    <div class="job-info">
+                        <div class="job-icon"><i class="fas fa-hard-hat"></i></div>
+                        <div><h3>Project Manager</h3><span>Sydney, AUS</span></div>
+                    </div>
+                    <div class="job-details" style="display:flex; gap:1.5rem;">
+                        <div><span class="label">Qualification</span><div class="qual-badge">PMP / Civil</div></div>
+                        <div><span class="label">Salary</span><div class="salary-highlight">$125k–150k AUD</div></div>
+                    </div>
+                    <a href="#" class="action-btn">Apply</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== DESTINATIONS PAGE ========== -->
+    <section id="destinations" class="page">
+        <div class="destinations-header">
+            <h1><i class="fas fa-map-marked-alt"></i> Where can you work?</h1>
+            <p>14 active countries · visa sponsorship info</p>
+        </div>
+        <div class="country-grid">
+            <div class="country-card"><span class="flag-large">🇨🇦</span><span class="country-name">Canada</span><div class="fact-row"><i class="fas fa-city"></i> Toronto, Vancouver</div><div class="salary-sample"><span>Software dev</span><span class="qual-badge-mini">BSc</span><span>$85–115k</span></div><a href="#" class="btn-country">342 jobs</a></div>
+            <div class="country-card"><span class="flag-large">🇬🇧</span><span class="country-name">UK</span><div class="fact-row"><i class="fas fa-city"></i> London, Manchester</div><div class="salary-sample"><span>Nurse</span><span class="qual-badge-mini">NMC</span><span>£34–48k</span></div><a href="#" class="btn-country">287 jobs</a></div>
+            <div class="country-card"><span class="flag-large">🇦🇺</span><span class="country-name">Australia</span><div class="fact-row"><i class="fas fa-city"></i> Sydney, Melbourne</div><div class="salary-sample"><span>Engineer</span><span class="qual-badge-mini">BEng</span><span>$105–130k</span></div><a href="#" class="btn-country">193 jobs</a></div>
+            <div class="country-card"><span class="flag-large">🇩🇪</span><span class="country-name">Germany</span><div class="fact-row"><i class="fas fa-city"></i> Berlin, Munich</div><div class="salary-sample"><span>Mechatronic</span><span class="qual-badge-mini">IHK</span><span>€45–62k</span></div><a href="#" class="btn-country">121 jobs</a></div>
+        </div>
+    </section>
+
+    <!-- ========== SIGN IN PAGE ========== -->
+    <section id="signin" class="page">
+        <div class="signin-container">
+            <div class="testimonial-panel"><h3><i class="fas fa-quote-right"></i> Trusted by thousands</h3><div class="quote"><i class="fas fa-quote-left"></i> GlobalPath helped me land a nursing job in London.</div></div>
+            <div class="form-panel">
+                <h2>Welcome back</h2>
+                <form>
+                    <div class="form-field"><label>Email</label><div class="input-group"><i class="fas fa-envelope"></i><input type="email" placeholder="name@example.com"></div></div>
+                    <div class="form-field"><label>Password</label><div class="input-group"><i class="fas fa-lock"></i><input type="password" placeholder="··········"></div></div>
+                    <button class="btn-signin"><i class="fas fa-arrow-right-to-bracket"></i> Sign in</button>
+                </form>
+                <div style="text-align:center; margin-top:1rem;"><a href="#createaccount">Create account →</a></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CREATE ACCOUNT PAGE ========== -->
+    <section id="createaccount" class="page">
+        <div class="signup-container">
+            <div class="benefits-panel"><h3><i class="fas fa-badge-check"></i> Why join?</h3><p>2,400+ jobs · visa info · alerts</p></div>
+            <div class="form-panel">
+                <h2>Create account</h2>
+                <form>
+                    <div class="form-row" style="display:flex; gap:1rem;">
+                        <div class="form-field"><label>First</label><div class="input-group"><i class="fas fa-user"></i><input placeholder="John"></div></div>
+                        <div class="form-field"><label>Last</label><div class="input-group"><i class="fas fa-user"></i><input placeholder="Doe"></div></div>
+                    </div>
+                    <div class="form-field"><label>Email</label><div class="input-group"><i class="fas fa-envelope"></i><input type="email" placeholder="name@example.com"></div></div>
+                    <div class="form-field"><label>Password</label><div class="input-group"><i class="fas fa-lock"></i><input type="password"></div></div>
+                    <button class="btn-signup"><i class="fas fa-user-plus"></i> Create account</button>
+                </form>
+                <div style="text-align:center; margin-top:1rem;"><a href="#signin">Sign in instead</a></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+        <p>
+            <a href="#home">Home</a> · <a href="#jobs">Jobs</a> · <a href="#destinations">Destinations</a> ·
+            <a href="#signin">Sign in</a> · <a href="#createaccount">Create account</a>
+        </p>
+        <p>© 2025 GlobalPath – your career abroad starts here.</p>
+    </footer>
+
+    <!-- small script to ensure proper navigation when clicking back etc (no conflict) -->
+    <script>
+        (function() {
+            // if someone clicks a logo link with hash, we want to show the correct page.
+            // The browser does that automatically via :target, but we also handle initial load.
+            // If no hash, show home is already handled by CSS fallback.
+            // Also force home when clicking home link that points to "#home"
+            const links = document.querySelectorAll('a[href^="#"]');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href').substring(1); // remove #
+                    if (targetId === 'home' || targetId === 'jobs' || targetId === 'destinations' || targetId === 'signin' || targetId === 'createaccount') {
+                        // let the browser handle :target, but we'll also manually trigger if needed?
+                        // no need, :target works fine. but if link leads to same page without reload, hash changes.
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
